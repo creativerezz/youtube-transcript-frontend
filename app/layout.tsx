@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Plus_Jakarta_Sans, Lora, IBM_Plex_Mono } from "next/font/google"
+import Script from "next/script"
 import "./globals.css"
 import { Toaster } from "@/components/ui/toaster"
 import { Analytics } from "@vercel/analytics/react"
@@ -36,6 +37,18 @@ export default function RootLayout({
       className={`dark ${plusJakartaSans.variable} ${lora.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
+      <Script
+        src="https://www.googletagmanager.com/gtag/js?id=G-9B0RZBZ2FM"
+        strategy="afterInteractive"
+      />
+      <Script id="google-analytics" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-9B0RZBZ2FM');
+        `}
+      </Script>
       <body className="font-sans antialiased">
         {children}
         <Toaster />
